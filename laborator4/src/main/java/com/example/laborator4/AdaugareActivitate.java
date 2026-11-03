@@ -40,29 +40,56 @@ public class AdaugareActivitate extends AppCompatActivity {
             return insets;
         });
 
-        // Leg variabilele de interfața grafică (ID-urile din XML rămân la fel ca să nu se strice layout-ul)
+
         et = findViewById(R.id.etDenumire);
-        cb = findViewById(R.id.cbSpini);
-        rg = findViewById(R.id.rgMediu);
+        cb = findViewById(R.id.cbEfecteSecundare);
+        rg = findViewById(R.id.rgModAdministrare);
         sp = findViewById(R.id.spinnerCuloare);
         rb = findViewById(R.id.ratingBar);
-        sw = findViewById(R.id.swPerena);
+        sw = findViewById(R.id.swReteta);
         btn = findViewById(R.id.btnSalvare);
 
-        // Construiesc lista derulantă a spinner-ului (se potrivesc culorile și la medicamente)
+
         String[] culori = {"Roșu", "Alb", "Galben", "Roz", "Violet"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, culori);
         sp.setAdapter(adapter);
+
+        Intent it = getIntent();
+        if(it.hasExtra("medicament")){
+            Medicament med = it.getParcelableExtra("medicament");
+            EditText etDenumire = findViewById(R.id.etDenumire);
+            CheckBox cbEfecteSecundare = findViewById(R.id.cbEfecteSecundare);
+            RadioGroup rgModAdministrare = findViewById(R.id.rgModAdministrare);
+            Spinner spCuloare = findViewById(R.id.spinnerCuloare);
+            RatingBar rbRating = findViewById(R.id.ratingBar);
+            Switch swReteta = findViewById(R.id.swReteta);
+
+            etDenumire.setText(med.getDenumire());
+            cbEfecteSecundare.setChecked(med.isAreEfecteSecundare());
+            switch (med.getModAdministrare()){
+                case "Oral (Pastile/Sirop)":
+                    rgModAdministrare.check(R.id.rbOral);
+                    break;
+                case "Injectabil / Local":
+                    rgModAdministrare.check(R.id.rbInjectabil);
+                    break;
+            }
+            spCuloare.setSelection(adapter.getPosition(med.getCuloare()));
+            rbRating.setRating(med.getRating());
+            swReteta.setChecked(med.isNecesitaReteta());
+
+            btn.setText("Modifica Medicament");
+
+        }
 
         btn.setOnClickListener(v -> {
 
             String denumire = et.getText().toString().trim();
             if (denumire.isEmpty()) {
-                et.setError("Câmp obligatoriu!");
+                et.setError("Camp obligatoriu!");
                 return;
             }
 
-            // Adaptăm preluarea datelor la atributele clasei Medicament
             boolean areEfecteSecundare = cb.isChecked();
             boolean necesitaReteta = sw.isChecked();
             float rating = rb.getRating();
@@ -73,11 +100,10 @@ public class AdaugareActivitate extends AppCompatActivity {
             RadioButton rbSelectat = findViewById(idSelectat);
             String modAdministrare = rbSelectat.getText().toString();
 
-            // Creăm obiectul Medicament în loc de Floare
             Medicament medicamentNou = new Medicament(denumire, areEfecteSecundare, modAdministrare, culoare, rating, necesitaReteta);
 
             Intent intent = new Intent();
-            // Folosim aceeași cheie setată adineauri în MainActivity
+
             intent.putExtra("medicament_key", medicamentNou);
             setResult(RESULT_OK, intent);
             finish();
