@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:paddingHorizontal="32dp"
         android:paddingVertical="12dp"
-        android:text="Adaugă un medicament" />
+        android:text="@string/adaug_un_medicament" />
     <Button
         android:id="@+id/btnVeziLista"
         android:layout_width="wrap_content"
@@ -30,5 +30,16 @@
         android:paddingHorizontal="32dp"
         android:paddingVertical="12dp"
         android:layout_marginTop="16dp"
-        android:text="Vezi Lista" />
+        android:text="@string/vezi_lista" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/vezi_poze_medicamente"
+        android:id="@+id/btnVeziPoze"/>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/vezi_vremea"
+        android:id="@+id/btnVreme"/>
+
 </LinearLayout>

@@ -64,11 +64,22 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
 
+        Button btnImagini = findViewById(R.id.btnVeziPoze);
+        btnImagini.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ActivitateImagini.class);
+            startActivity(intent);
+        });
+
         btnDeschide.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AdaugareActivitate.class);
             launcher.launch(intent);
         });
 
+        Button btnVreme = findViewById(R.id.btnVreme);
+        btnVreme.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, WeatherActivity.class);
+            startActivity(intent);
+        });
 
 
     }

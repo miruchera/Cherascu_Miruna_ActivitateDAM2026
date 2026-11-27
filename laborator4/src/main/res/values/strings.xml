@@ -14,4 +14,10 @@
     <string name="adauga_floare">Adauga floare</string>
     <string name="title_activity_lista">ListaActivity</string>
     <string name="lista_de_medicamente">Lista de medicamente</string>
+    <string name="vezi_poze_medicamente">Vezi poze medicamente</string>
+    <string name="vezi_lista">Vezi Lista</string>
+    <string name="adaug_un_medicament">Adaugă un medicament</string>
+    <string name="vezi_vremea">Vezi vremea</string>
+    <string name="_1161950">1161950</string>
+    <string name="vezi_oras">Vezi oras</string>
 </resources>
